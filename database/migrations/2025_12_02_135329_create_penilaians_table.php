@@ -11,11 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('registered_alternatifs', function (Blueprint $table) {
+        Schema::create('penilaians', function (Blueprint $table) {
             $table->id();
             $table->foreignId('alternatif_id')->constrained()->cascadeOnDelete();
             $table->foreignId('subkrit_id')->constrained('sub_kriterias')->cascadeOnDelete();
-            $table->enum('status',['Pending','Success','Filed'])->default('Pending');
+            $table->foreignId('periode_id')->constrained()->cascadeOnDelete();
+            $table->decimal('nilai', 5, 2);
+            $table->enum('status', ['Belum dihitung', 'Dibatalkan', 'Selesai'])->default('Belum dihitung');
             $table->timestamps();
         });
     }
@@ -25,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('registered_alternatifs');
+        Schema::dropIfExists('penilaians');
     }
 };

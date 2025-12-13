@@ -11,11 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('sub_kriterias', function (Blueprint $table) {
+        Schema::create('alternatifs', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('kriteria_id')->constrained()->cascadeOnDelete();
-            $table->string('title');
-            $table->float('bobot');
+            $table->string('image');
+            $table->integer('nip')->unique();
+            $table->string('nama');
+            $table->string('jabatan');
             $table->timestamps();
         });
     }
@@ -25,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('sub_kriterias');
+        Schema::dropIfExists('alternatifs');
     }
 };

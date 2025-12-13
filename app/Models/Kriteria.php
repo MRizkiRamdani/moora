@@ -8,15 +8,15 @@ use Illuminate\Database\Eloquent\Model;
 class Kriteria extends Model
 {
     use HasFactory;
-
-    protected $fillable=[
+    protected $fillable = [
         'code',
         'title',
         'bobot',
         'type',
     ];
 
-    public function subkriteria(){
+    public function subkriteria()
+    {
         return $this->hasMany(SubKriteria::class);
     }
 }
